@@ -9,7 +9,6 @@ import Reveal from "@/components/Reveal";
 import CinematicMotion from "@/components/CinematicMotion";
 import StickyCardsShowcase from "@/components/v1/skiper34";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
-import ServicesSection from "@/components/ServicesSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -357,7 +356,7 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* SECTION 4B: INTERACTIVE STICKY CARD STACK (Skiper34 / Lenis + Framer Motion) */}
+      {/* SECTION 4B: OUR SERVICES (Interactive Sticky Card Stack) */}
       <StickyCardsShowcase />
 
       {/* SECTION 5: GLOBAL BESTSELLERS / FEATURED PRODUCTS */}
@@ -365,12 +364,7 @@ export default function Home() {
         <ProductShowcaseSection />
       </Reveal>
 
-      {/* SECTION 6: OUR SERVICES */}
-      <Reveal>
-        <ServicesSection />
-      </Reveal>
-
-      {/* SECTION 7: FREQUENTLY ASKED QUESTIONS */}
+      {/* SECTION 6: FREQUENTLY ASKED QUESTIONS */}
       <Reveal>
         <FaqSection />
       </Reveal>

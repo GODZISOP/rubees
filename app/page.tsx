@@ -8,6 +8,7 @@ import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import CinematicMotion from "@/components/CinematicMotion";
 import StickyCardsShowcase from "@/components/v1/skiper34";
+import FolderPocketSection from "@/components/FolderPocketSection";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
@@ -358,6 +359,11 @@ export default function Home() {
 
       {/* SECTION 4B: OUR SERVICES (Interactive Sticky Card Stack) */}
       <StickyCardsShowcase />
+
+      {/* SECTION 4C: INTERACTIVE FOLDER POCKET CARDS */}
+      <Reveal>
+        <FolderPocketSection />
+      </Reveal>
 
       {/* SECTION 5: GLOBAL BESTSELLERS / FEATURED PRODUCTS */}
       <Reveal>

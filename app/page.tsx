@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
+import CinematicMotion from "@/components/CinematicMotion";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
 import ServicesSection from "@/components/ServicesSection";
 import FaqSection from "@/components/FaqSection";
@@ -104,6 +105,7 @@ export default function Home() {
 
   return (
     <div className="w-full min-h-screen bg-[#FAF9F7] text-[#141414] pb-20 lg:pb-0">
+      <CinematicMotion />
       {/* Top Navbar */}
       <Navbar />
 
@@ -113,21 +115,21 @@ export default function Home() {
           <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* Left Column: Eyebrow, Bold Headline, Subtitle, Category Bar, Happy Customers, Partner CTA */}
             <div className="lg:col-span-6 relative z-10 flex flex-col items-start">
-              <span className="text-xs sm:text-sm font-medium text-white/90 tracking-wide mb-3">
+              <span data-gsap-hero-item className="text-xs sm:text-sm font-medium text-white/90 tracking-wide mb-3">
                 {config.eyebrowStandard || `Exclusive Wholesale & Skincare • ${companyName}`}
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-white">
+              <h1 data-gsap-hero-item className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-white">
                 {config.heroTitle || "Preserving Your Uniqueness"}
               </h1>
 
-              <p className="mt-4 text-xs sm:text-sm text-white/90 max-w-md leading-relaxed">
+              <p data-gsap-hero-item className="mt-4 text-xs sm:text-sm text-white/90 max-w-md leading-relaxed">
                 {config.heroSubtitle ||
                   "Curated global skincare and clinical beauty brands, combining authorized sourcing and retail excellence."}
               </p>
 
               {/* Frosted Category Selector + White Shop Now Pill */}
-              <div className="mt-6 w-full max-w-md p-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-between gap-2">
+              <div data-gsap-hero-item className="mt-6 w-full max-w-md p-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-between gap-2">
                 <div className="relative flex-1 min-w-0">
                   <select
                     aria-label="Select Category"
@@ -160,7 +162,7 @@ export default function Home() {
               </div>
 
               {/* Happy Customers Trust Card */}
-              <div className="mt-6 inline-flex flex-col items-center sm:items-start p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20">
+              <div data-gsap-hero-item className="mt-6 inline-flex flex-col items-center sm:items-start p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20">
                 <div className="flex items-center -space-x-2.5 mb-2">
                   {[
                     categoryCards[0].image,
@@ -191,7 +193,7 @@ export default function Home() {
               </div>
 
               {/* Bottom Partner Row */}
-              <div className="mt-6 flex items-center gap-3 text-xs">
+              <div data-gsap-hero-item className="mt-6 flex items-center gap-3 text-xs">
                 <span className="text-white/85">Wholesale Partner?</span>
                 <Link
                   href="/#contact"
@@ -205,7 +207,7 @@ export default function Home() {
             {/* Right Column: Circular Halo + Framed Beauty Portrait */}
             <div className="lg:col-span-6 relative flex items-center justify-center min-h-[320px] sm:min-h-[420px]">
               {/* Soft Translucent Circle Halo */}
-              <div className="w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 shadow-2xl">
+              <div data-gsap-hero-portrait className="w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 shadow-2xl">
                 <div className="w-full h-full rounded-full overflow-hidden border-4 border-white/30 bg-[#9B0F23]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -217,7 +219,7 @@ export default function Home() {
               </div>
 
               {/* Subtle Floating Pill */}
-              <div className="hidden sm:flex absolute bottom-4 right-4 items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F10]/85 backdrop-blur-md text-white text-[11px] font-medium shadow-lg">
+              <div data-gsap-float className="hidden sm:flex absolute bottom-4 right-4 items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F10]/85 backdrop-blur-md text-white text-[11px] font-medium shadow-lg">
                 <span className="w-2 h-2 rounded-full bg-[#E8A0AA]" />
                 <span>{heroTags[0]} • {heroTags[1]}</span>
               </div>
@@ -228,15 +230,15 @@ export default function Home() {
 
       {/* SECTION 2: CENTERED PRODUCT SPOTLIGHT BENTO */}
       <Reveal className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-4">
-        <div className="rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 px-6 sm:px-12 py-12 sm:py-16 text-center flex flex-col items-center">
+        <div data-gsap-spotlight className="rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 px-6 sm:px-12 py-12 sm:py-16 text-center flex flex-col items-center">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full max-w-5xl">
-            <div className="lg:col-span-4 lg:text-right">
+            <div data-gsap-spotlight-left className="lg:col-span-4 lg:text-right">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#141414] tracking-tight leading-tight">
                 {spotlightHeading.split(" ").slice(0, 4).join(" ")}
               </h2>
             </div>
 
-            <div className="lg:col-span-4 flex justify-center">
+            <div data-gsap-spotlight-bottle className="lg:col-span-4 flex justify-center">
               <Link
                 href={heroProductHref}
                 className="relative w-44 sm:w-52 aspect-[3/4] rounded-3xl overflow-hidden bg-white shadow-md hover:scale-[1.03] transition-transform duration-300"
@@ -250,7 +252,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="lg:col-span-4 lg:text-left">
+            <div data-gsap-spotlight-right className="lg:col-span-4 lg:text-left">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#141414] tracking-tight leading-tight">
                 {spotlightHeading.split(" ").slice(4).join(" ") || "Doesn't End in the Office"}
               </h2>
@@ -278,11 +280,12 @@ export default function Home() {
       <Reveal className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           {/* Left 2x2 Category / Brand Portrait Collage */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div data-gsap-stagger-group className="lg:col-span-6 grid grid-cols-2 gap-4">
             {categoryCards.map((cat, idx) => (
               <Link
                 key={idx}
                 href={cat.href}
+                data-gsap-stagger-item
                 className="group relative aspect-square rounded-3xl overflow-hidden bg-[#9B0F23]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -327,12 +330,12 @@ export default function Home() {
 
       {/* SECTION 4: EDITORIAL STATEMENT WITH FLOATING PILLS */}
       <Reveal className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-20">
-        <div id="mission" className="relative max-w-4xl mx-auto text-center py-6">
+        <div id="mission" data-gsap-mission className="relative max-w-4xl mx-auto text-center py-6">
           <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#9B0F23] text-[11px] font-semibold">
+            <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#9B0F23] text-[11px] font-semibold">
               Global Bestsellers
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
+            <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
               My Routine
             </span>
           </div>
@@ -343,10 +346,10 @@ export default function Home() {
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
+            <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
               PRO CARE
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#141414] text-[11px] font-semibold">
+            <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#141414] text-[11px] font-semibold">
               Cosmetologists&apos; Choice
             </span>
           </div>

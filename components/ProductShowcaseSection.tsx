@@ -91,7 +91,7 @@ export default function ProductShowcaseSection() {
           <p>No featured products yet. Add products in the Admin Panel.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div data-gsap-stagger-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {displayProducts.map((item) => {
             const isAdded = cart.some((i) => i.product.id === item.id);
             const detailHref = `/products/${encodeURIComponent(item.id)}`;
@@ -99,6 +99,7 @@ export default function ProductShowcaseSection() {
             return (
               <div
                 key={item.id}
+                data-gsap-stagger-item
                 className="bg-[#F3F2F0] rounded-3xl border border-[#141414]/6 overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-300 group p-4"
               >
                 <div>

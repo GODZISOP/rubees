@@ -46,9 +46,9 @@ export default function ServicesSection() {
       id="services"
       className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16"
     >
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+      <div data-gsap-stagger-group className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
         {/* Top Row Left: Square Photo + Crimson Header Block */}
-        <div className="md:col-span-5 grid grid-cols-12 gap-4">
+        <div data-gsap-stagger-item className="md:col-span-5 grid grid-cols-12 gap-4">
           <div className="col-span-4 rounded-3xl overflow-hidden bg-[#F3F2F0] aspect-square md:aspect-auto min-h-[110px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -68,7 +68,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Top Row Right: Card 03 */}
-        <div className="md:col-span-7 rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+        <div data-gsap-stagger-item className="md:col-span-7 rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
           <span className="text-5xl sm:text-6xl font-light text-[#9B0F23] leading-none flex-shrink-0">
             03
           </span>
@@ -79,7 +79,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Bottom Row Left: Card 01 */}
-        <div className="md:col-span-4 rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div data-gsap-stagger-item className="md:col-span-4 rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div>
             <h3 className="text-base sm:text-lg font-semibold text-[#141414]">{s1.title}</h3>
             <p className="text-xs sm:text-sm text-[#5C5958] mt-2 leading-relaxed">{s1.desc}</p>
@@ -90,7 +90,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Bottom Row Center: Soft Blush-Crimson Tinted Card 02 */}
-        <div className="md:col-span-5 rounded-3xl bg-[#F3E8EA] border border-[#9B0F23]/12 p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <div data-gsap-stagger-item className="md:col-span-5 rounded-3xl bg-[#F3E8EA] border border-[#9B0F23]/12 p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div>
             <h3 className="text-base sm:text-lg font-semibold text-[#141414]">{s2.title}</h3>
             <p className="text-xs sm:text-sm text-[#4A383B] mt-2 leading-relaxed">{s2.desc}</p>
@@ -103,7 +103,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Bottom Row Right: Photo + Card 04 */}
-        <div className="md:col-span-3 flex flex-col gap-4">
+        <div data-gsap-stagger-item className="md:col-span-3 flex flex-col gap-4">
           <div className="rounded-3xl overflow-hidden bg-[#F3F2F0] h-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

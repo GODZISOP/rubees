@@ -7,6 +7,7 @@ import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import CinematicMotion from "@/components/CinematicMotion";
+import StickyCardsShowcase from "@/components/v1/skiper34";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
 import ServicesSection from "@/components/ServicesSection";
 import FaqSection from "@/components/FaqSection";
@@ -355,6 +356,9 @@ export default function Home() {
           </div>
         </div>
       </Reveal>
+
+      {/* SECTION 4B: INTERACTIVE STICKY CARD STACK (Skiper34 / Lenis + Framer Motion) */}
+      <StickyCardsShowcase />
 
       {/* SECTION 5: GLOBAL BESTSELLERS / FEATURED PRODUCTS */}
       <Reveal>

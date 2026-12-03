@@ -44,9 +44,9 @@ export const baseSiteConfig = {
     mission:
       'We have selected the best global brands and learned to combine them so that they perfectly suit your specific skin type, solving targeted tasks.',
     sourcingNote:
-      'AKR RUBIS LLC partners directly with authorized skincare brands, clinical laboratories, and verified distributors to deliver authentic luxury beauty and consumer care across e-commerce and wholesale channels.',
+      'AKR RUBIS LLC partners directly with authorized skincare brands, manufacturers, and verified distributors to operate and scale our retail operations on Amazon through the Amazon FBA Wholesale model.',
     b2bNote:
-      'Wholesale trade, authorized brand sourcing, and clinical skincare distribution across verified supply channels.',
+      'Wholesale trade, authorized brand sourcing, and Amazon FBA distribution across verified supply channels.',
     servicesEyebrow: 'Scope of Operations',
     servicesHeading: 'Our Services',
     cards: [
@@ -54,25 +54,25 @@ export const baseSiteConfig = {
         title: 'Wholesale Trade & Distribution',
         description:
           'Engaging in wholesale trade and distribution of clinical skincare, beauty, and consumer goods with authorized brand and supplier partners.',
-        badge: 'Global Bestsellers',
+        badge: 'Amazon FBA Wholesale',
       },
       {
         title: 'Product Sourcing & General Trading',
         description:
-          'Product sourcing, import, export, and general trading of premium skincare formulations across verified supply channels.',
-        badge: 'PRO CARE',
+          'Product sourcing, import, export, and general trading of consumer goods across verified Amazon FBA wholesale supply channels.',
+        badge: 'Amazon FBA Wholesale',
       },
       {
-        title: 'E-Commerce & Retail Excellence',
+        title: 'E-Commerce & Amazon FBA Retail',
         description:
-          'Operating e-commerce and retail sales under authorized distribution models using inventory sourced directly from brands.',
-        badge: 'My Routine',
+          'Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced directly from authorized brands.',
+        badge: 'Amazon FBA Wholesale',
       },
       {
         title: 'Private Label & Brand Growth',
         description:
-          'Building and managing curated skincare branding alongside our wholesale trade, import, and export operations.',
-        badge: 'Cosmetologists\' Choice',
+          'Building and managing curated consumer product branding alongside our Amazon FBA wholesale trade, import, and export operations.',
+        badge: 'Amazon FBA Wholesale',
       },
     ],
     bannerEyebrow: 'Your Beauty in Safe Hands',

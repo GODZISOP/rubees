@@ -18,22 +18,28 @@ export default function ServicesSection() {
     title: cards[1]?.title || "Product Sourcing & General Trading",
     desc:
       cards[1]?.description ||
-      "Product sourcing, import, export, and general trading of premium skincare formulations across verified supply channels.",
+      "Product sourcing, import, export, and general trading of consumer goods across verified Amazon FBA wholesale supply channels.",
   };
 
   const s3 = {
-    title: cards[2]?.title || "E-Commerce & Retail Excellence",
+    title: cards[2]?.title || "E-Commerce & Amazon FBA Retail",
     desc:
       cards[2]?.description ||
-      "Operating e-commerce and retail sales under authorized distribution models using inventory sourced directly from brands.",
+      "Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced directly from authorized brands.",
   };
 
   const s4 = {
     title: cards[3]?.title || "Private Label & Brand Growth",
     desc:
       cards[3]?.description ||
-      "Building and managing curated skincare branding alongside our wholesale trade, import, and export operations.",
+      "Building and managing curated consumer product branding alongside our Amazon FBA wholesale trade, import, and export operations.",
   };
+
+  const productImages = (Array.isArray(config.products) ? config.products : [])
+    .map((p) => p.image)
+    .filter((img): img is string => Boolean(img));
+  const topServiceImage = productImages[0] || "/images/spotlight-serum.jpg";
+  const bottomServiceImage = productImages[1] || "/images/safe-hands-serum.jpg";
 
   return (
     <section
@@ -46,8 +52,8 @@ export default function ServicesSection() {
           <div className="col-span-4 rounded-3xl overflow-hidden bg-[#F3F2F0] aspect-square md:aspect-auto min-h-[110px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={config.categoryCards?.[0]?.image || "/images/cat-face.jpg"}
-              alt="Wholesale Sourcing"
+              src={topServiceImage}
+              alt="Amazon FBA Wholesale Sourcing"
               className="w-full h-full object-cover"
             />
           </div>
@@ -101,8 +107,8 @@ export default function ServicesSection() {
           <div className="rounded-3xl overflow-hidden bg-[#F3F2F0] h-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={config.categoryCards?.[1]?.image || "/images/cat-body.jpg"}
-              alt="Brand Distribution"
+              src={bottomServiceImage}
+              alt="Amazon FBA Brand Distribution"
               className="w-full h-full object-cover"
             />
           </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
@@ -23,7 +24,9 @@ function checkIsAdminHashOrQuery() {
 
 export default function Home() {
   const { config, refresh } = useSiteConfig();
+  const router = useRouter();
   const [isAdminHash, setIsAdminHash] = useState(false);
+  const [selectedHeroCategory, setSelectedHeroCategory] = useState("All");
 
   useEffect(() => {
     setIsAdminHash(checkIsAdminHashOrQuery());
@@ -51,7 +54,17 @@ export default function Home() {
   }
 
   const companyName = config.companyName || "AKR RUBIS LLC";
-  const allProducts: CatalogProduct[] = Array.isArray(config.products) ? config.products : [];
+  const allProducts: CatalogProduct[] = useMemo(
+    () => (Array.isArray(config.products) ? config.products : []),
+    [config.products]
+  );
+  const heroCategories = useMemo(() => {
+    const set = new Set<string>();
+    allProducts.forEach((p) => {
+      if (p.category) set.add(p.category);
+    });
+    return ["All", ...Array.from(set)];
+  }, [allProducts]);
   const heroFeatured = allProducts.find((p) => p.featured) || allProducts[0];
   const heroProductHref = heroFeatured
     ? `/products/${encodeURIComponent(heroFeatured.id)}`
@@ -94,68 +107,120 @@ export default function Home() {
       {/* Top Navbar */}
       <Navbar />
 
-      {/* SECTION 1: TOP SPLIT BENTO HERO (Crimson Card + Close-Up Beauty Portrait) */}
-      <section className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pt-2 pb-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-          {/* Left: Deep Crimson Editorial Card */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#9B0F23] text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between min-h-[380px] sm:min-h-[480px] relative overflow-hidden">
-            <div className="flex items-center justify-between gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-medium tracking-wide uppercase">
-                {config.eyebrowStandard || `${companyName} • Luxury Skincare`}
+      {/* SECTION 1: FULL-BLEED CORAL-CRIMSON GRADIENT HERO (No side gaps) */}
+      <section className="w-full pb-6">
+        <div className="relative w-full overflow-hidden bg-gradient-to-br from-[#F25C54] via-[#D92638] to-[#9B0F23] text-white py-10 sm:py-14 lg:py-16">
+          <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            {/* Left Column: Eyebrow, Bold Headline, Subtitle, Category Bar, Happy Customers, Partner CTA */}
+            <div className="lg:col-span-6 relative z-10 flex flex-col items-start">
+              <span className="text-xs sm:text-sm font-medium text-white/90 tracking-wide mb-3">
+                {config.eyebrowStandard || `Exclusive Wholesale & Skincare • ${companyName}`}
               </span>
-            </div>
 
-            <div className="my-auto py-8 text-center sm:text-left">
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-normal tracking-tight leading-[1.08]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-white">
                 {config.heroTitle || "Preserving Your Uniqueness"}
               </h1>
-              <p className="mt-4 text-xs sm:text-sm text-white/85 max-w-md leading-relaxed">
+
+              <p className="mt-4 text-xs sm:text-sm text-white/90 max-w-md leading-relaxed">
                 {config.heroSubtitle ||
-                  "We curate the finest global skincare and clinical beauty brands, combining wholesale trade, authorized sourcing, and retail excellence."}
+                  "Curated global skincare and clinical beauty brands, combining authorized sourcing and retail excellence."}
               </p>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 pl-5 pr-2 py-2 rounded-full bg-[#0F0F10] hover:bg-white hover:text-[#0F0F10] text-white text-xs font-medium transition-colors"
-              >
-                <span>Explore Catalog</span>
-                <span className="w-6 h-6 rounded-full bg-white text-[#0F0F10] flex items-center justify-center">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+              {/* Frosted Category Selector + White Shop Now Pill */}
+              <div className="mt-6 w-full max-w-md p-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-between gap-2">
+                <div className="relative flex-1 min-w-0">
+                  <select
+                    aria-label="Select Category"
+                    value={selectedHeroCategory}
+                    onChange={(e) => setSelectedHeroCategory(e.target.value)}
+                    className="w-full appearance-none bg-transparent text-white text-xs sm:text-sm font-medium pl-4 pr-8 py-2.5 focus:outline-none cursor-pointer"
+                  >
+                    {heroCategories.map((cat) => (
+                      <option key={cat} value={cat} className="text-[#141414] bg-white">
+                        {cat === "All" ? "Select Category" : cat}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-4 h-4 text-white/85 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const query =
+                      selectedHeroCategory && selectedHeroCategory !== "All"
+                        ? `?category=${encodeURIComponent(selectedHeroCategory)}`
+                        : "";
+                    router.push(`/products${query}`);
+                  }}
+                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF9F7] text-[#141414] text-xs font-semibold tracking-wide transition-colors shadow-sm flex-shrink-0"
+                >
+                  Shop Now
+                </button>
+              </div>
+
+              {/* Happy Customers Trust Card */}
+              <div className="mt-6 inline-flex flex-col items-center sm:items-start p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20">
+                <div className="flex items-center -space-x-2.5 mb-2">
+                  {[
+                    categoryCards[0].image,
+                    categoryCards[1].image,
+                    categoryCards[2].image,
+                  ].map((imgSrc, idx) => (
+                    <div
+                      key={idx}
+                      className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm bg-white"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imgSrc}
+                        alt="Customer"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <span className="text-xs font-semibold text-white">
+                  {heroTags[2] || "Our Happy Customers"}
                 </span>
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-medium transition-colors"
-              >
-                Wholesale Inquiry
-              </Link>
-            </div>
-          </div>
+                <div className="flex items-center gap-1 mt-1 text-[11px] text-white/90">
+                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+                  <span className="font-semibold">4.9</span>
+                  <span className="text-white/75">(Authorized B2B &amp; Retail)</span>
+                </div>
+              </div>
 
-          {/* Right: Macro Beauty Portrait with Floating Annotations */}
-          <div className="lg:col-span-6 relative rounded-3xl overflow-hidden bg-[#E9E4E0] min-h-[380px] sm:min-h-[480px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={config.heroImage || "/images/hero-beauty.jpg"}
-              alt={companyName}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              {/* Bottom Partner Row */}
+              <div className="mt-6 flex items-center gap-3 text-xs">
+                <span className="text-white/85">Wholesale Partner?</span>
+                <Link
+                  href="/#contact"
+                  className="px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 text-white font-medium transition-colors"
+                >
+                  Contact Us
+                </Link>
+              </div>
+            </div>
 
-            {/* Subtle Floating Callout Pills matching Screenshot 1 */}
-            <div className="hidden sm:flex absolute top-8 right-8 items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-[#141414] text-[11px] font-medium shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#9B0F23]" />
-              <span>{heroTags[0]}</span>
-            </div>
-            <div className="hidden sm:flex absolute top-1/2 left-8 items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md text-[#141414] text-[11px] font-medium shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#9B0F23]" />
-              <span>{heroTags[1]}</span>
-            </div>
-            <div className="absolute bottom-6 right-6 flex items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F10]/85 backdrop-blur-md text-white text-[11px] font-medium shadow-md">
-              <span className="w-2 h-2 rounded-full bg-[#E8A0AA]" />
-              <span>{heroTags[2]}</span>
+            {/* Right Column: Circular Halo + Framed Beauty Portrait */}
+            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[320px] sm:min-h-[420px]">
+              {/* Soft Translucent Circle Halo */}
+              <div className="w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 shadow-2xl">
+                <div className="w-full h-full rounded-full overflow-hidden border-4 border-white/30 bg-[#9B0F23]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={config.heroImage || "/images/hero-beauty.jpg"}
+                    alt={companyName}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+
+              {/* Subtle Floating Pill */}
+              <div className="hidden sm:flex absolute bottom-4 right-4 items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F10]/85 backdrop-blur-md text-white text-[11px] font-medium shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-[#E8A0AA]" />
+                <span>{heroTags[0]} • {heroTags[1]}</span>
+              </div>
             </div>
           </div>
         </div>

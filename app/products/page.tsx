@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, Check, Search, Package, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -21,6 +21,13 @@ export default function ProductsPage() {
   const { addToCart, cart } = useCart();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("category");
+    if (cat) setSelectedCategory(cat);
+  }, []);
 
   const allProducts: CatalogProduct[] = useMemo(
     () => (Array.isArray(config.products) ? config.products : []),

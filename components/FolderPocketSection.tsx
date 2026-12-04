@@ -66,7 +66,7 @@ export default function FolderPocketSection() {
       </div>
 
       {/* Interactive Folder Pocket Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 pt-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14 sm:gap-8 lg:gap-6 pt-12">
         {cards.map((card, idx) => {
           const isActive = activeIndex === idx;
           return (

@@ -108,7 +108,7 @@ export default function Home() {
           {/* Full-Bleed Portrait Background */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={config.heroImage || "/images/hero-beauty.jpg"}
+            src={config.heroImage || "/images/hero-wholesale.jpg"}
             alt={companyName}
             className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
           />

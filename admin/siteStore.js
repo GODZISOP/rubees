@@ -80,7 +80,7 @@ export const baseSiteConfig = {
     ctaButton: 'Explore Catalog',
   },
 
-  heroImage: '/images/hero-beauty.jpg',
+  heroImage: '/images/hero-wholesale.jpg',
   bannerImage: '/images/spotlight-serum.jpg',
 
   categoryCards: [

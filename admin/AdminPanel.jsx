@@ -1161,7 +1161,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.2b Managing Member / Owner Name</label>
                   <input
                     className="adm-input"
-                    placeholder="Yasir Bashir"
+                    placeholder="Akram Satti"
                     value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
                     onChange={(e) => handleOwnerNameChange(e.target.value)}
                   />
@@ -1171,7 +1171,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.3 Primary Phone Number</label>
                   <input
                     className="adm-input"
-                    placeholder="+1 (512) 678-5674"
+                    placeholder="+966 54 520 4158"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
@@ -1181,7 +1181,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.4 Hero Sub-Label</label>
                   <input
                     className="adm-input"
-                    placeholder="AKR RUBIS LLC • Luxury Skincare"
+                    placeholder="AKR RUBIS LLC • Amazon FBA Wholesale"
                     value={draftConfig.eyebrowStandard || ''}
                     onChange={(e) => updateConfigField('eyebrowStandard', e.target.value)}
                   />
@@ -1191,7 +1191,7 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.5 Hero Main Heading</label>
                   <input
                     className="adm-input"
-                    placeholder="Whole body & consumer care"
+                    placeholder="Authorized Brand Wholesale"
                     value={draftConfig.heroTitle ?? ''}
                     onChange={(e) => updateConfigField('heroTitle', e.target.value)}
                   />
@@ -1435,7 +1435,7 @@ export default function AdminPanel({ onExitAdmin }) {
                 <div>
                   <h2 className="adm-card-title">03. About Us, Categories, Services &amp; FAQs</h2>
                   <p className="adm-card-subtitle">
-                    Edit About Us paragraphs, the 4 visual category cards, the 4 Bento Service cards (01–04), and all FAQs.
+                    Edit Spotlight Multi-Direction Heading &amp; Scroll-Highlight Paragraph, Editorial Mission Statement, 2x2 Category Collage, Sticky Service Stack &amp; Folder-Pocket Cards (01–04), and FAQs.
                   </p>
                 </div>
               </div>
@@ -1452,17 +1452,17 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">3.2 About Us Heading</label>
+                  <label className="adm-label">3.2 Spotlight Split Heading (Multi-Direction Slide)</label>
                   <input
                     className="adm-input"
-                    placeholder="Company Overview & Mission"
+                    placeholder="Your Brand Growth Doesn't Stop at Sourcing"
                     value={draftConfig.about?.heading || ''}
                     onChange={(e) => updateConfigField('about.heading', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.3 About Us Paragraph 1 (Mission &amp; Legal Scope)</label>
+                  <label className="adm-label">3.3 Editorial Statement Quote (with Floating Pills)</label>
                   <textarea
                     className="adm-textarea"
                     rows={3}
@@ -1472,7 +1472,7 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.4 About Us Paragraph 2 (Leadership &amp; Amazon FBA)</label>
+                  <label className="adm-label">3.4 Spotlight Scroll-Highlight Paragraph (Grey-to-Black Reveal)</label>
                   <textarea
                     className="adm-textarea"
                     rows={2}
@@ -1482,20 +1482,20 @@ export default function AdminPanel({ onExitAdmin }) {
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">3.5 About CTA Button Text</label>
+                  <label className="adm-label">3.5 Spotlight CTA Button Text</label>
                   <input
                     className="adm-input"
-                    placeholder="Learn more"
+                    placeholder="Explore Catalog"
                     value={draftConfig.about?.ctaButton || ''}
                     onChange={(e) => updateConfigField('about.ctaButton', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">3.6 Feature Banner Center Title</label>
+                  <label className="adm-label">3.6 Feature Bento Card Title</label>
                   <input
                     className="adm-input"
-                    placeholder="AKR RUBIS LLC"
+                    placeholder="Your Brand in Safe Hands"
                     value={draftConfig.about?.bannerEyebrow || ''}
                     onChange={(e) => updateConfigField('about.bannerEyebrow', e.target.value)}
                   />
@@ -1504,7 +1504,7 @@ export default function AdminPanel({ onExitAdmin }) {
                 {/* 4 Visual Category Cards */}
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    3.7 Four Visual Category Cards (hair, body, face, other)
+                    3.7 Four Visual Category Collage Cards (Home &amp; Kitchen, Electronics, Personal Care, Home &amp; Wellness)
                   </label>
                   <div className="adm-form-grid" style={{ gap: '12px' }}>
                     {[0, 1, 2, 3].map((idx) => {
@@ -1515,7 +1515,7 @@ export default function AdminPanel({ onExitAdmin }) {
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                             <input
                               className="adm-input"
-                              placeholder="Category Label (e.g. hair)"
+                              placeholder="Category Label (e.g. Home & Kitchen)"
                               value={cat.label || ''}
                               onChange={(e) => updateCategoryCard(idx, 'label', e.target.value)}
                             />
@@ -1523,7 +1523,7 @@ export default function AdminPanel({ onExitAdmin }) {
                               <input
                                 className="adm-input adm-mono"
                                 style={{ flex: 1 }}
-                                placeholder="/images/cat-hair.jpg"
+                                placeholder="/images/prod-tumbler.jpg"
                                 value={cat.image || ''}
                                 onChange={(e) => updateCategoryCard(idx, 'image', e.target.value)}
                               />
@@ -1567,11 +1567,11 @@ export default function AdminPanel({ onExitAdmin }) {
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    3.10 Services Bento Cards (01 to 04)
+                    3.10 Services Sticky Stack &amp; Folder-Pocket Cards (01 to 04)
                   </label>
                   <div className="adm-form-grid" style={{ gap: '12px' }}>
                     {[0, 1, 2, 3].map((idx) => {
-                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '' };
+                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '', badge: '' };
                       return (
                         <div key={idx} className="adm-subblock">
                           <div className="adm-subblock-title">Service 0{idx + 1}</div>
@@ -1581,6 +1581,12 @@ export default function AdminPanel({ onExitAdmin }) {
                               placeholder="Service Title"
                               value={card.title || ''}
                               onChange={(e) => updateAboutCard(idx, 'title', e.target.value)}
+                            />
+                            <input
+                              className="adm-input"
+                              placeholder="Badge (e.g. Amazon FBA Wholesale)"
+                              value={card.badge || ''}
+                              onChange={(e) => updateAboutCard(idx, 'badge', e.target.value)}
                             />
                             <textarea
                               className="adm-textarea"

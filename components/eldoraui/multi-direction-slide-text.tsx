@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 interface MultiDirectionSlideTextProps {
   textLeft?: string;
@@ -16,7 +16,21 @@ export function MultiDirectionSlideText({
   className = "",
   centerSlot,
 }: MultiDirectionSlideTextProps) {
+  const rowRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ["start 95%", "center 55%"],
+  });
+
+  const bottleY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-120, 0]);
+  const bottleScale = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [1, 1] : [0.88, 1]);
+  const bottleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.35, 1],
+    shouldReduceMotion ? [1, 1, 1] : [0, 1, 1]
+  );
 
   const leftVariants = {
     hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: "-8vw" },
@@ -30,7 +44,8 @@ export function MultiDirectionSlideText({
 
   return (
     <div
-      className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full max-w-5xl overflow-hidden ${className}`}
+      ref={rowRef}
+      className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full max-w-5xl overflow-x-clip ${className}`}
     >
       <motion.div
         initial="hidden"
@@ -46,7 +61,12 @@ export function MultiDirectionSlideText({
       </motion.div>
 
       {centerSlot && (
-        <div className="lg:col-span-4 flex justify-center">{centerSlot}</div>
+        <motion.div
+          style={{ y: bottleY, scale: bottleScale, opacity: bottleOpacity }}
+          className="lg:col-span-4 flex justify-center will-change-transform"
+        >
+          {centerSlot}
+        </motion.div>
       )}
 
       <motion.div

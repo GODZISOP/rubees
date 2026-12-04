@@ -47,52 +47,7 @@ export default function CinematicMotion() {
         ease: "sine.inOut",
       });
 
-      // 3. Spotlight Split Typography & Serum Bottle Scrubbed Parallax
-      const spotlight = document.querySelector("[data-gsap-spotlight]");
-      if (spotlight) {
-        gsap.fromTo(
-          "[data-gsap-spotlight-left]",
-          { x: -36, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: spotlight, start: "top 80%", once: true },
-          }
-        );
-        gsap.fromTo(
-          "[data-gsap-spotlight-right]",
-          { x: 36, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: spotlight, start: "top 80%", once: true },
-          }
-        );
-        gsap.fromTo(
-          "[data-gsap-spotlight-bottle]",
-          { y: -95, scale: 0.88, opacity: 0.5 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: spotlight,
-              start: "top 95%",
-              end: "center 52%",
-              scrub: 0.9,
-            },
-          }
-        );
-      }
-
-      // 4. Staggered Bento / Card Groups (Collage, Bestsellers, Services)
+      // 3. Staggered Bento / Card Groups (Collage, Bestsellers, Services)
       gsap.utils.toArray<HTMLElement>("[data-gsap-stagger-group]").forEach((group) => {
         const items = group.querySelectorAll("[data-gsap-stagger-item]");
         if (!items.length) return;

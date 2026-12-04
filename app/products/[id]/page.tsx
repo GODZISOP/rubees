@@ -40,7 +40,7 @@ export default function ProductDetailPage() {
 
   const companyName = config.companyName || "AKR RUBIS LLC";
   const email = config.email || "info@akrubisllc.com";
-  const phone = config.phonePrimary || "+1 (310) 555-0194";
+  const phone = config.phonePrimary || "+966 54 520 4158";
 
   const allProducts: CatalogProduct[] = Array.isArray(config.products) ? config.products : [];
   const product = allProducts.find((p) => p.id === rawId);

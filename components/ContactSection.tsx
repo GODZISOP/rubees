@@ -19,10 +19,10 @@ export default function ContactSection() {
   });
 
   const companyName = config.companyName || "AKR RUBIS LLC";
-  const ownerName = config.ownerFullName || config.ownerName || "AKR RUBIS Management";
+  const ownerName = config.ownerFullName || config.ownerName || "Akram Satti";
   const email = config.email || "info@akrubisllc.com";
-  const phone = config.phonePrimary || "+1 (555) 234-8910";
-  const phoneTel = config.phonePrimaryTel || "+15552348910";
+  const phone = config.phonePrimary || "+966 54 520 4158";
+  const phoneTel = config.phonePrimaryTel || "+966545204158";
   const fullAddress =
     config.address?.full || "100 RUBIS PLAZA, SUITE 400, MIAMI, FL 33131";
   const jurisdiction = config.address?.jurisdiction || "Registered US LLC • Wholesale & E-Commerce";

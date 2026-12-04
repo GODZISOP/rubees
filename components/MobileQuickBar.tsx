@@ -8,7 +8,7 @@ import { useSiteConfig } from "@/context/SiteConfigContext";
 export default function MobileQuickBar() {
   const { cartCount, setIsCartOpen } = useCart();
   const { config } = useSiteConfig();
-  const waNum = config.whatsappNumber || "15552348910";
+  const waNum = config.whatsappNumber || "966545204158";
 
   return (
     <div className="fixed bottom-4 inset-x-4 z-40 lg:hidden flex items-center justify-between gap-2.5 p-2 rounded-full bg-[#0F0F10]/95 backdrop-blur-xl border border-white/15 shadow-2xl">

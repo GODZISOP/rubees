@@ -10,6 +10,7 @@ import CinematicMotion from "@/components/CinematicMotion";
 import StickyCardsShowcase from "@/components/v1/skiper34";
 import FolderPocketSection from "@/components/FolderPocketSection";
 import { MultiDirectionSlideText } from "@/components/eldoraui/multi-direction-slide-text";
+import ScrollHighlightText from "@/components/ScrollHighlightText";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
@@ -255,10 +256,13 @@ export default function Home() {
             }
           />
 
-          <p className="mt-6 text-xs sm:text-sm text-[#5C5958] max-w-xl leading-relaxed">
-            {config.about?.sourcingNote ||
-              "Your daily home care is the foundation upon which lasting skin health is built. We curate an optimal selection of active formulations for 24/7 care."}
-          </p>
+          <ScrollHighlightText
+            className="mt-8 max-w-3xl mx-auto"
+            text={
+              config.about?.sourcingNote ||
+              "Your daily home care is the foundation upon which lasting skin health is built. We curate an optimal selection of active formulations for 24/7 care."
+            }
+          />
 
           <Link
             href="/products"

@@ -76,15 +76,17 @@ export default function CinematicMotion() {
         );
         gsap.fromTo(
           "[data-gsap-spotlight-bottle]",
-          { y: 24 },
+          { y: -95, scale: 0.88, opacity: 0.5 },
           {
-            y: -24,
+            y: 0,
+            scale: 1,
+            opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: spotlight,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.1,
+              start: "top 95%",
+              end: "center 52%",
+              scrub: 0.9,
             },
           }
         );

@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
 import CinematicMotion from "@/components/CinematicMotion";
@@ -28,9 +27,7 @@ function checkIsAdminHashOrQuery() {
 
 export default function Home() {
   const { config, refresh } = useSiteConfig();
-  const router = useRouter();
   const [isAdminHash, setIsAdminHash] = useState(false);
-  const [selectedHeroCategory, setSelectedHeroCategory] = useState("All");
 
   useEffect(() => {
     setIsAdminHash(checkIsAdminHashOrQuery());
@@ -62,13 +59,6 @@ export default function Home() {
     () => (Array.isArray(config.products) ? config.products : []),
     [config.products]
   );
-  const heroCategories = useMemo(() => {
-    const set = new Set<string>();
-    allProducts.forEach((p) => {
-      if (p.category) set.add(p.category);
-    });
-    return ["All", ...Array.from(set)];
-  }, [allProducts]);
   const heroFeatured = allProducts.find((p) => p.featured) || allProducts[0];
   const heroProductHref = heroFeatured
     ? `/products/${encodeURIComponent(heroFeatured.id)}`
@@ -112,120 +102,119 @@ export default function Home() {
       {/* Top Navbar */}
       <Navbar />
 
-      {/* SECTION 1: FULL-BLEED CORAL-CRIMSON GRADIENT HERO (No side gaps) */}
+      {/* SECTION 1: FULL-BLEED EDITORIAL HERO WITH FLOATING SERVICE PILLS */}
       <section className="w-full pb-6">
-        <div className="relative w-full overflow-hidden bg-gradient-to-br from-[#F25C54] via-[#D92638] to-[#9B0F23] text-white py-10 sm:py-14 lg:py-16">
-          <div className="max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-            {/* Left Column: Eyebrow, Bold Headline, Subtitle, Category Bar, Happy Customers, Partner CTA */}
-            <div className="lg:col-span-6 relative z-10 flex flex-col items-start">
-              <span data-gsap-hero-item className="text-xs sm:text-sm font-medium text-white/90 tracking-wide mb-3">
-                {config.eyebrowStandard || `Exclusive Wholesale & Skincare • ${companyName}`}
+        <div className="relative w-full min-h-[580px] sm:min-h-[680px] lg:min-h-[740px] overflow-hidden bg-[#141414] text-white flex flex-col justify-end pb-12 sm:pb-16 lg:pb-20 pt-24">
+          {/* Full-Bleed Portrait Background */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={config.heroImage || "/images/hero-beauty.jpg"}
+            alt={companyName}
+            className="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]"
+          />
+
+          {/* Crimson + Charcoal Atmospheric Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#141414]/35 via-[#9B0F23]/25 to-[#0F0F10]/88" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#9B0F23]/45 via-transparent to-transparent" />
+
+          {/* Floating Glassmorphic Service Pills (Desktop Organic Positions) */}
+          <div className="hidden md:block absolute inset-0 max-w-[1200px] mx-auto pointer-events-none">
+            <div
+              data-gsap-float
+              className="absolute top-[24%] left-[12%] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium shadow-lg"
+            >
+              <span className="w-4 h-4 rounded-full bg-[#F25C54] flex items-center justify-center text-[9px] font-bold">
+                ↗
               </span>
-
-              <h1 data-gsap-hero-item className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-white">
-                {config.heroTitle || "Preserving Your Uniqueness"}
-              </h1>
-
-              <p data-gsap-hero-item className="mt-4 text-xs sm:text-sm text-white/90 max-w-md leading-relaxed">
-                {config.heroSubtitle ||
-                  "Curated global skincare and clinical beauty brands, combining authorized sourcing and retail excellence."}
-              </p>
-
-              {/* Frosted Category Selector + White Shop Now Pill */}
-              <div data-gsap-hero-item className="mt-6 w-full max-w-md p-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-between gap-2">
-                <div className="relative flex-1 min-w-0">
-                  <select
-                    aria-label="Select Category"
-                    value={selectedHeroCategory}
-                    onChange={(e) => setSelectedHeroCategory(e.target.value)}
-                    className="w-full appearance-none bg-transparent text-white text-xs sm:text-sm font-medium pl-4 pr-8 py-2.5 focus:outline-none cursor-pointer"
-                  >
-                    {heroCategories.map((cat) => (
-                      <option key={cat} value={cat} className="text-[#141414] bg-white">
-                        {cat === "All" ? "Select Category" : cat}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-white/85 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    const query =
-                      selectedHeroCategory && selectedHeroCategory !== "All"
-                        ? `?category=${encodeURIComponent(selectedHeroCategory)}`
-                        : "";
-                    router.push(`/products${query}`);
-                  }}
-                  className="px-5 py-2.5 rounded-full bg-white hover:bg-[#FAF9F7] text-[#141414] text-xs font-semibold tracking-wide transition-colors shadow-sm flex-shrink-0"
-                >
-                  Shop Now
-                </button>
-              </div>
-
-              {/* Happy Customers Trust Card */}
-              <div data-gsap-hero-item className="mt-6 inline-flex flex-col items-center sm:items-start p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20">
-                <div className="flex items-center -space-x-2.5 mb-2">
-                  {[
-                    categoryCards[0].image,
-                    categoryCards[1].image,
-                    categoryCards[2].image,
-                  ].map((imgSrc, idx) => (
-                    <div
-                      key={idx}
-                      className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm bg-white"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgSrc}
-                        alt="Customer"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-                <span className="text-xs font-semibold text-white">
-                  {heroTags[2] || "Our Happy Customers"}
-                </span>
-                <div className="flex items-center gap-1 mt-1 text-[11px] text-white/90">
-                  <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-                  <span className="font-semibold">4.9</span>
-                  <span className="text-white/75">(Authorized B2B &amp; Retail)</span>
-                </div>
-              </div>
-
-              {/* Bottom Partner Row */}
-              <div data-gsap-hero-item className="mt-6 flex items-center gap-3 text-xs">
-                <span className="text-white/85">Wholesale Partner?</span>
-                <Link
-                  href="/#contact"
-                  className="px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/25 text-white font-medium transition-colors"
-                >
-                  Contact Us
-                </Link>
-              </div>
+              <span>{heroTags[0]}</span>
             </div>
 
-            {/* Right Column: Circular Halo + Framed Beauty Portrait */}
-            <div className="lg:col-span-6 relative flex items-center justify-center min-h-[320px] sm:min-h-[420px]">
-              {/* Soft Translucent Circle Halo */}
-              <div data-gsap-hero-portrait className="w-[290px] h-[290px] sm:w-[410px] sm:h-[410px] rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 shadow-2xl">
-                <div className="w-full h-full rounded-full overflow-hidden border-4 border-white/30 bg-[#9B0F23]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={config.heroImage || "/images/hero-beauty.jpg"}
-                    alt={companyName}
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
+            <div
+              data-gsap-float
+              className="absolute top-[28%] right-[14%] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium shadow-lg"
+            >
+              <span className="w-4 h-4 rounded-full bg-[#9B0F23] flex items-center justify-center text-[9px] font-bold">
+                ↗
+              </span>
+              <span>Amazon FBA Wholesale</span>
+            </div>
 
-              {/* Subtle Floating Pill */}
-              <div data-gsap-float className="hidden sm:flex absolute bottom-4 right-4 items-center gap-2 px-4 py-2 rounded-full bg-[#0F0F10]/85 backdrop-blur-md text-white text-[11px] font-medium shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-[#E8A0AA]" />
-                <span>{heroTags[0]} • {heroTags[1]}</span>
-              </div>
+            <div
+              data-gsap-float
+              className="absolute bottom-[30%] left-[6%] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium shadow-lg"
+            >
+              <span className="w-4 h-4 rounded-full bg-white text-[#9B0F23] flex items-center justify-center text-[9px] font-bold">
+                ↗
+              </span>
+              <span>{heroTags[1]}</span>
+            </div>
+
+            <div
+              data-gsap-float
+              className="absolute bottom-[32%] right-[6%] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium shadow-lg"
+            >
+              <span className="w-4 h-4 rounded-full bg-[#E8A0AA] text-[#141414] flex items-center justify-center text-[9px] font-bold">
+                ↗
+              </span>
+              <span>Authorized Sourcing</span>
+            </div>
+
+            <div
+              data-gsap-float
+              className="absolute bottom-[14%] right-[16%] inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-medium shadow-lg"
+            >
+              <span className="w-4 h-4 rounded-full bg-[#F25C54] flex items-center justify-center text-[9px] font-bold">
+                ↗
+              </span>
+              <span>{heroTags[2]}</span>
+            </div>
+          </div>
+
+          {/* Centered Editorial Headline + Subtitle + Dual Pill CTAs */}
+          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center">
+            {/* Mobile Pill Strip */}
+            <div data-gsap-hero-item className="flex md:hidden flex-wrap items-center justify-center gap-2 mb-5">
+              <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium">
+                {heroTags[0]}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium">
+                Amazon FBA Wholesale
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-medium">
+                {heroTags[2]}
+              </span>
+            </div>
+
+            <h1
+              data-gsap-hero-item
+              className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-tight leading-[1.08] text-white"
+            >
+              {config.heroTitle || "Preserving Your Uniqueness"}
+            </h1>
+
+            <p
+              data-gsap-hero-item
+              className="mt-4 text-xs sm:text-base text-white/85 max-w-xl leading-relaxed"
+            >
+              {config.heroSubtitle ||
+                "We curate the finest global brands and consumer goods, combining Amazon FBA wholesale, authorized sourcing, and retail excellence."}
+            </p>
+
+            {/* Dual Centered Action Pills */}
+            <div data-gsap-hero-item className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/products"
+                className="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                Explore Catalog
+              </Link>
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#9B0F23] hover:bg-[#D92638] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-lg"
+              >
+                <span>Partner With Us</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>

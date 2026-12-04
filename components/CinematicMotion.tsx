@@ -107,8 +107,9 @@ export default function CinematicMotion() {
             clearProps: "transform",
             scrollTrigger: {
               trigger: group,
-              start: "top 84%",
-              once: true,
+              start: "top 88%",
+              end: "bottom 12%",
+              toggleActions: "play reverse play reverse",
             },
           }
         );
@@ -128,7 +129,12 @@ export default function CinematicMotion() {
             stagger: 0.08,
             ease: "back.out(1.6)",
             clearProps: "transform",
-            scrollTrigger: { trigger: mission, start: "top 82%", once: true },
+            scrollTrigger: {
+              trigger: mission,
+              start: "top 88%",
+              end: "bottom 12%",
+              toggleActions: "play reverse play reverse",
+            },
           }
         );
       }

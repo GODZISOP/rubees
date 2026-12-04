@@ -34,8 +34,9 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
           clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
-            once: true,
+            start: "top 90%",
+            end: "bottom 10%",
+            toggleActions: "play reverse play reverse",
           },
         }
       );

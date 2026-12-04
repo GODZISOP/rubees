@@ -35,7 +35,7 @@ export function MultiDirectionSlideText({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: false, amount: 0.25 }}
         variants={leftVariants}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="lg:col-span-4 lg:text-right"
@@ -52,7 +52,7 @@ export function MultiDirectionSlideText({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: false, amount: 0.25 }}
         variants={rightVariants}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="lg:col-span-4 lg:text-left"

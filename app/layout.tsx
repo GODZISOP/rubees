@@ -6,9 +6,9 @@ import CartDrawer from "@/components/CartDrawer";
 import ProductDetailModal from "@/components/ProductDetailModal";
 
 export const metadata: Metadata = {
-  title: "AKR RUBIS LLC | Luxury Skincare, Wholesale & E-Commerce",
+  title: "AKR RUBIS LLC | Amazon FBA Wholesale & Brand Distribution",
   description:
-    "AKR RUBIS LLC — Wholesale trade, authorized brand distribution, and luxury skincare e-commerce.",
+    "AKR RUBIS LLC — Wholesale trade, authorized brand sourcing, and Amazon FBA distribution across all major consumer categories.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

@@ -41,11 +41,11 @@ export default function ProductShowcaseSection() {
       wholesalePrice: numericPrice,
       msrp: numericPrice,
       asin: item.sku || "Catalog",
-      upc: item.category || "Skincare",
+      upc: item.category || "Wholesale",
       moq: 1,
       rating: 0,
       reviewsCount: 0,
-      image: item.image || "/images/spotlight-serum.jpg",
+      image: item.image || "/images/prod-tumbler.jpg",
       description: item.description || "",
       inStock: true,
       fbaReady: true,
@@ -105,7 +105,7 @@ export default function ProductShowcaseSection() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="px-2.5 py-1 rounded-full bg-[#9B0F23] text-white text-[10px] font-semibold tracking-wide uppercase">
-                      {item.category || "Skincare"}
+                      {item.category || "Wholesale"}
                     </span>
                     {item.sku && (
                       <span className="text-[10px] font-medium text-[#5C5958]">
@@ -118,7 +118,7 @@ export default function ProductShowcaseSection() {
                     <div className="relative aspect-[4/4.2] w-full rounded-2xl overflow-hidden bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={item.image || "/images/spotlight-serum.jpg"}
+                        src={item.image || "/images/prod-tumbler.jpg"}
                         alt={item.name}
                         className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />

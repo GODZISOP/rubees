@@ -15,7 +15,7 @@ export default function Logo({ variant = "dark" }: LogoProps) {
   const words = rawName.trim().split(/\s+/);
   const hasLlc = words.length > 1 && /^(LLC|L\.L\.C\.|INC\.?|LTD\.?)$/i.test(words[words.length - 1]);
   const mainWord = hasLlc ? words.slice(0, -1).join(" ") : rawName;
-  const subWord = hasLlc ? words[words.length - 1] : "SKINCARE";
+  const subWord = hasLlc ? words[words.length - 1] : "WHOLESALE";
 
   if (config.logo) {
     return (

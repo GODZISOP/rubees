@@ -15,7 +15,7 @@ export default function FolderPocketSection() {
     {
       title: "Wholesale Trade & Distribution",
       description:
-        "Authorized brand and supplier partnerships for retail-ready consumer goods and skincare.",
+        "Authorized brand and supplier partnerships for retail-ready consumer goods across all categories.",
       badge: "Amazon FBA Wholesale",
     },
     {

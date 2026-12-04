@@ -9,10 +9,10 @@ export const baseSiteConfig = {
   companyName: 'AKR RUBIS LLC',
   shortName: 'AKR RUBIS',
   legalName: 'AKR RUBIS LLC',
-  tagline: 'Luxury Skincare, Wholesale & E-Commerce',
-  heroTitle: 'Preserving Your Uniqueness',
-  heroSubtitle: 'We curate the finest global skincare and clinical beauty brands, combining wholesale trade, authorized sourcing, and retail excellence.',
-  eyebrowStandard: 'AKR RUBIS LLC • Authorized Wholesale & Beauty',
+  tagline: 'Amazon FBA Wholesale & E-Commerce',
+  heroTitle: 'Authorized Brand Wholesale',
+  heroSubtitle: 'We partner directly with authorized brands, manufacturers, and verified distributors across all consumer categories for Amazon FBA wholesale and retail growth.',
+  eyebrowStandard: 'AKR RUBIS LLC • Amazon FBA Wholesale',
 
   phonePrimary: '+1 (555) 234-8910',
   phonePrimaryTel: '+15552348910',
@@ -40,26 +40,26 @@ export const baseSiteConfig = {
 
   about: {
     eyebrow: 'About Us',
-    heading: 'Your Path to Perfection Doesn\'t End in the Office',
+    heading: 'Your Brand Growth Doesn\'t Stop at Sourcing',
     mission:
-      'We have selected the best global brands and learned to combine them so that they perfectly suit your specific skin type, solving targeted tasks.',
+      'We partner with trusted global brands across every major retail category—delivering compliant, high-velocity Amazon FBA wholesale distribution.',
     sourcingNote:
-      'AKR RUBIS LLC partners directly with authorized skincare brands, manufacturers, and verified distributors to operate and scale our retail operations on Amazon through the Amazon FBA Wholesale model.',
+      'AKR RUBIS LLC partners directly with authorized brands, manufacturers, and verified distributors across all consumer product categories to scale retail operations through the Amazon FBA Wholesale model.',
     b2bNote:
-      'Wholesale trade, authorized brand sourcing, and Amazon FBA distribution across verified supply channels.',
+      'Direct wholesale trade, authorized brand sourcing, and Amazon FBA distribution across verified supply channels.',
     servicesEyebrow: 'Scope of Operations',
     servicesHeading: 'Our Services',
     cards: [
       {
         title: 'Wholesale Trade & Distribution',
         description:
-          'Engaging in wholesale trade and distribution of clinical skincare, beauty, and consumer goods with authorized brand and supplier partners.',
+          'Engaging in wholesale trade and distribution of consumer goods across all major categories with authorized brand and supplier partners.',
         badge: 'Amazon FBA Wholesale',
       },
       {
         title: 'Product Sourcing & General Trading',
         description:
-          'Product sourcing, import, export, and general trading of consumer goods across verified Amazon FBA wholesale supply channels.',
+          'Product sourcing, import, export, and general trading of retail-ready goods across verified Amazon FBA wholesale supply channels.',
         badge: 'Amazon FBA Wholesale',
       },
       {
@@ -69,43 +69,43 @@ export const baseSiteConfig = {
         badge: 'Amazon FBA Wholesale',
       },
       {
-        title: 'Private Label & Brand Growth',
+        title: 'Brand Protection & Growth',
         description:
-          'Building and managing curated consumer product branding alongside our Amazon FBA wholesale trade, import, and export operations.',
+          'Supporting MAP compliance, clean listing presentation, and long-term brand growth alongside our wholesale trade and distribution operations.',
         badge: 'Amazon FBA Wholesale',
       },
     ],
-    bannerEyebrow: 'Your Beauty in Safe Hands',
-    bannerTitle: 'Ruby Glow Active Serum',
+    bannerEyebrow: 'Your Brand in Safe Hands',
+    bannerTitle: 'Retail-Ready Case Packs',
     ctaButton: 'Explore Catalog',
   },
 
   heroImage: '/images/hero-wholesale.jpg',
-  bannerImage: '/images/spotlight-serum.jpg',
+  bannerImage: '/images/prod-tumbler.jpg',
 
   categoryCards: [
-    { label: 'Face', image: '/images/cat-face.jpg' },
-    { label: 'Body', image: '/images/cat-body.jpg' },
-    { label: 'Hair', image: '/images/cat-hair.jpg' },
-    { label: 'Serums', image: '/images/safe-hands-serum.jpg' },
+    { label: 'Home & Kitchen', image: '/images/prod-tumbler.jpg' },
+    { label: 'Electronics', image: '/images/prod-earbuds.jpg' },
+    { label: 'Personal Care', image: '/images/prod-serum.jpg' },
+    { label: 'Home & Wellness', image: '/images/prod-diffuser.jpg' },
   ],
 
   faqSection: {
     eyebrow: 'Questions & Quality Standards',
     heading: 'Frequently Asked Questions',
-    image: '/images/safe-hands-serum.jpg',
+    image: '/images/prod-diffuser.jpg',
     items: [
       {
         q: 'Are all products sourced from authorized brands & distributors?',
-        a: 'Yes. AKR RUBIS LLC procures luxury skincare and personal care products exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.',
+        a: 'Yes. AKR RUBIS LLC procures consumer goods across all major categories exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.',
       },
       {
-        q: 'Do you supply retail-ready and e-commerce compliant inventory?',
-        a: 'All products in our catalog—including active serums, eye creams, cleansers, and body care—are prepared to meet retail and e-commerce wholesale quality and packaging standards.',
+        q: 'Do you supply retail-ready and Amazon FBA compliant inventory?',
+        a: 'All products in our catalog—across home, kitchen, electronics, personal care, and wellness—are prepared to meet retail and Amazon FBA wholesale quality and packaging standards.',
       },
       {
-        q: 'Can brands and suppliers partner for wholesale or private label?',
-        a: 'Yes. Alongside wholesale trade and distribution, AKR RUBIS LLC collaborates on product sourcing, private label branding, import, export, and general trading.',
+        q: 'Can brands and suppliers partner for ongoing wholesale orders?',
+        a: 'Yes. Alongside wholesale trade and distribution, AKR RUBIS LLC collaborates with brands on consistent bulk purchasing, MAP-compliant retail, and multi-channel expansion.',
       },
       {
         q: 'How can I request wholesale pricing or bulk case quantities?',
@@ -113,23 +113,23 @@ export const baseSiteConfig = {
       },
       {
         q: 'What product categories do you currently focus on?',
-        a: 'Our active catalog covers clinical facial skincare, active serums, eye creams, body care, and hair care essentials ready for retail and wholesale distribution.',
+        a: 'We work across all high-demand consumer categories including Home & Kitchen, Consumer Electronics, Personal Care, Home & Wellness, and everyday retail essentials.',
       },
     ],
   },
 
   heroCards: [
     {
-      title: 'Deep Hydration',
-      subtitle: 'Targeted barrier repair',
+      title: 'Wholesale Trade',
+      subtitle: 'All consumer categories',
     },
     {
-      title: 'Pro Care',
+      title: 'Amazon FBA',
       subtitle: 'Authorized brand sourcing',
     },
     {
       title: 'Global Bestsellers',
-      subtitle: 'Clinical skincare & retail',
+      subtitle: 'Verified supply chain',
     },
   ],
 
@@ -138,9 +138,9 @@ export const baseSiteConfig = {
     tagline:
       'Brands, suppliers, and authorized distributors can reach out below to connect with our wholesale purchasing team.',
     cardTitle: 'Official Entity',
-    entitySubtitle: 'Luxury Skincare & Wholesale Distribution',
+    entitySubtitle: 'Amazon FBA Wholesale & Brand Distribution',
     scopeTitle: 'Core Business Scope',
-    scopeSubtitle: 'Wholesale Trade, Skincare & E-Commerce',
+    scopeSubtitle: 'Wholesale Trade, Authorized Sourcing & E-Commerce',
     formTitle: 'Brand & Distributor Inquiry Form',
     formSubtitle:
       'Brands, suppliers, and distributors can reach out below to connect with our purchasing team.',
@@ -157,8 +157,8 @@ export const baseSiteConfig = {
 
   footer: {
     description:
-      'AKR RUBIS LLC engages in wholesale trade, product sourcing, e-commerce, retail sales, private label branding, and distribution of luxury skincare and consumer goods.',
-    operationsLabel: 'AKR RUBIS LLC • Wholesale & Skincare Distribution',
+      'AKR RUBIS LLC engages in wholesale trade, authorized brand sourcing, e-commerce, and Amazon FBA distribution of quality consumer products across all major categories.',
+    operationsLabel: 'AKR RUBIS LLC • Amazon FBA Wholesale Distribution',
     newsletterTagline: '',
     newsletterSuccess: '',
     copyrightSuffix: 'All rights reserved.',

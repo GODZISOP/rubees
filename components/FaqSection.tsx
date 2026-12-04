@@ -15,11 +15,11 @@ export default function FaqSection() {
       : [
           {
             q: "Are all products sourced from authorized brands & distributors?",
-            a: `Yes. ${companyName} procures luxury skincare and personal care products exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.`,
+            a: `Yes. ${companyName} procures consumer goods across all major categories exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.`,
           },
           {
-            q: "Do you supply retail-ready and e-commerce compliant inventory?",
-            a: "All products in our catalog—including active serums, eye creams, cleansers, and body care—are prepared to meet retail and e-commerce wholesale quality and packaging standards.",
+            q: "Do you supply retail-ready and Amazon FBA compliant inventory?",
+            a: "All products in our catalog—across home, kitchen, electronics, personal care, and wellness—are prepared to meet retail and Amazon FBA wholesale quality and packaging standards.",
           },
           {
             q: "Can brands and suppliers partner for wholesale or private label?",
@@ -39,7 +39,7 @@ export default function FaqSection() {
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={config.faqSection?.image || "/images/safe-hands-serum.jpg"}
+                src={config.faqSection?.image || "/images/prod-diffuser.jpg"}
                 alt={`${companyName} Product Highlights`}
                 className="w-full h-full object-cover object-center"
               />

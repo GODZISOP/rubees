@@ -22,7 +22,7 @@ export default function Footer() {
           <Logo variant="light" />
           <p className="text-xs sm:text-sm text-[#FAF9F7]/70 max-w-md leading-relaxed">
             {config.footer?.description ||
-              "AKR RUBIS LLC engages in wholesale trade, product sourcing, e-commerce, and authorized distribution of luxury skincare and consumer goods."}
+              "AKR RUBIS LLC engages in wholesale trade, authorized brand sourcing, e-commerce, and Amazon FBA distribution of quality consumer products across all major categories."}
           </p>
         </div>
 

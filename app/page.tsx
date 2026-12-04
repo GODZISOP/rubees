@@ -66,35 +66,35 @@ export default function Home() {
 
   const categoryCards = [
     {
-      label: config.categoryCards?.[0]?.label || "Face",
-      image: config.categoryCards?.[0]?.image || "/images/cat-face.jpg",
+      label: config.categoryCards?.[0]?.label || "Home & Kitchen",
+      image: config.categoryCards?.[0]?.image || "/images/prod-tumbler.jpg",
       href: "/products",
     },
     {
-      label: config.categoryCards?.[1]?.label || "Body",
-      image: config.categoryCards?.[1]?.image || "/images/cat-body.jpg",
+      label: config.categoryCards?.[1]?.label || "Electronics",
+      image: config.categoryCards?.[1]?.image || "/images/prod-earbuds.jpg",
       href: "/products",
     },
     {
-      label: config.categoryCards?.[2]?.label || "Hair",
-      image: config.categoryCards?.[2]?.image || "/images/cat-hair.jpg",
+      label: config.categoryCards?.[2]?.label || "Personal Care",
+      image: config.categoryCards?.[2]?.image || "/images/prod-serum.jpg",
       href: "/products",
     },
     {
-      label: config.categoryCards?.[3]?.label || "Serums",
-      image: config.categoryCards?.[3]?.image || "/images/safe-hands-serum.jpg",
+      label: config.categoryCards?.[3]?.label || "Home & Wellness",
+      image: config.categoryCards?.[3]?.image || "/images/prod-diffuser.jpg",
       href: "/products",
     },
   ];
 
   const heroTags = [
-    config.heroCards?.[0]?.title || "Deep Hydration",
-    config.heroCards?.[1]?.title || "Pro Care",
-    config.heroCards?.[2]?.title || "Global Bestsellers",
+    config.heroCards?.[0]?.title || "Wholesale Trade",
+    config.heroCards?.[1]?.title || "Amazon FBA",
+    config.heroCards?.[2]?.title || "Authorized Brands",
   ];
 
   const spotlightHeading =
-    config.about?.heading || "Your Path to Perfection Doesn't End in the Office";
+    config.about?.heading || "Your Brand Growth Doesn't Stop at Sourcing";
 
   return (
     <div className="w-full min-h-screen bg-[#FAF9F7] text-[#141414] pb-20 lg:pb-0">
@@ -189,7 +189,7 @@ export default function Home() {
               data-gsap-hero-item
               className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-tight leading-[1.08] text-white"
             >
-              {config.heroTitle || "Preserving Your Uniqueness"}
+              {config.heroTitle || "Authorized Brand Wholesale"}
             </h1>
 
             <p
@@ -197,7 +197,7 @@ export default function Home() {
               className="mt-4 text-xs sm:text-base text-white/85 max-w-xl leading-relaxed"
             >
               {config.heroSubtitle ||
-                "We curate the finest global brands and consumer goods, combining Amazon FBA wholesale, authorized sourcing, and retail excellence."}
+                "We partner directly with authorized brands, manufacturers, and verified distributors across all consumer categories for Amazon FBA wholesale and retail growth."}
             </p>
 
             {/* Dual Centered Action Pills */}
@@ -236,8 +236,8 @@ export default function Home() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={config.bannerImage || "/images/spotlight-serum.jpg"}
-                    alt={config.about?.bannerTitle || "Ruby Glow Active Serum"}
+                    src={config.bannerImage || "/images/prod-tumbler.jpg"}
+                    alt={config.about?.bannerTitle || "Retail-Ready Case Packs"}
                     className="w-full h-full object-cover object-center"
                   />
                 </Link>
@@ -294,7 +294,7 @@ export default function Home() {
           {/* Right: "Your Beauty in Safe Hands" Stone Bento Card */}
           <div className="lg:col-span-6 rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 p-8 sm:p-12 flex flex-col items-center justify-center text-center">
             <h2 className="text-3xl sm:text-4xl font-normal text-[#141414] tracking-tight leading-tight max-w-xs">
-              {config.about?.bannerEyebrow || "Your Beauty in Safe Hands"}
+              {config.about?.bannerEyebrow || "Your Brand in Safe Hands"}
             </h2>
 
             <Link
@@ -303,15 +303,15 @@ export default function Home() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={config.faqSection?.image || "/images/safe-hands-serum.jpg"}
-                alt={config.about?.bannerTitle || "Ruby Glow Serum"}
+                src={config.faqSection?.image || "/images/prod-diffuser.jpg"}
+                alt={config.about?.bannerTitle || "Retail-Ready Case Packs"}
                 className="w-full h-full object-cover object-center"
               />
             </Link>
 
             <p className="text-xs sm:text-sm text-[#5C5958] max-w-sm leading-relaxed">
               {config.about?.b2bNote ||
-                "We select the ideal combination of active ingredients for every skin goal—from deep hydration to targeted renewal, ensuring continuous care."}
+                "Direct wholesale trade, authorized brand sourcing, and Amazon FBA distribution across verified supply channels."}
             </p>
           </div>
         </div>
@@ -322,24 +322,24 @@ export default function Home() {
         <div id="mission" data-gsap-mission className="relative max-w-4xl mx-auto text-center py-6">
           <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
             <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#9B0F23] text-[11px] font-semibold">
-              Global Bestsellers
+              Authorized Brands
             </span>
             <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
-              My Routine
+              Amazon FBA
             </span>
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-normal text-[#141414] tracking-tight leading-[1.3]">
             {config.about?.mission ||
-              "We have selected the best global brands and learned to combine them so that they perfectly suit your specific skin type, solving targeted tasks."}
+              "We partner with trusted global brands across every major retail category—delivering compliant, high-velocity Amazon FBA wholesale distribution."}
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
             <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#9B0F23] text-white text-[11px] font-semibold">
-              PRO CARE
+              ALL CATEGORIES
             </span>
             <span data-gsap-pill className="px-3.5 py-1.5 rounded-full bg-[#F3F2F0] border border-[#141414]/10 text-[#141414] text-[11px] font-semibold">
-              Cosmetologists&apos; Choice
+              Verified Distributors
             </span>
           </div>
         </div>

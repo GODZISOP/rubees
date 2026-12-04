@@ -11,7 +11,7 @@ export default function ServicesSection() {
     title: cards[0]?.title || "Wholesale Trade & Distribution",
     desc:
       cards[0]?.description ||
-      "Engaging in wholesale trade and distribution of clinical skincare, beauty, and consumer goods with authorized brand and supplier partners.",
+      "Engaging in wholesale trade and distribution of consumer goods across all major categories with authorized brand and supplier partners.",
   };
 
   const s2 = {
@@ -38,8 +38,8 @@ export default function ServicesSection() {
   const productImages = (Array.isArray(config.products) ? config.products : [])
     .map((p) => p.image)
     .filter((img): img is string => Boolean(img));
-  const topServiceImage = productImages[0] || "/images/spotlight-serum.jpg";
-  const bottomServiceImage = productImages[1] || "/images/safe-hands-serum.jpg";
+  const topServiceImage = productImages[0] || "/images/prod-tumbler.jpg";
+  const bottomServiceImage = productImages[1] || "/images/prod-earbuds.jpg";
 
   return (
     <section

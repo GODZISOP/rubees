@@ -66,11 +66,11 @@ export default function ProductsPage() {
       wholesalePrice: numericPrice,
       msrp: numericPrice,
       asin: item.sku || "Catalog",
-      upc: item.category || "Skincare",
+      upc: item.category || "Wholesale",
       moq: 1,
       rating: 0,
       reviewsCount: 0,
-      image: item.image || "/images/spotlight-serum.jpg",
+      image: item.image || "/images/prod-tumbler.jpg",
       description: item.description || "",
       inStock: true,
       fbaReady: true,
@@ -103,7 +103,7 @@ export default function ProductsPage() {
               Product catalog
             </h1>
             <p className="text-xs sm:text-sm text-[#5C5958] mt-2">
-              Authorized skincare &amp; luxury consumer care curated by {config.companyName || "AKR RUBIS LLC"}.
+              Authorized multi-category brands &amp; Amazon FBA wholesale catalog by {config.companyName || "AKR RUBIS LLC"}.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export default function ProductsPage() {
             <div className="lg:col-span-5 rounded-3xl bg-[#9B0F23] text-white p-8 sm:p-10 flex flex-col items-center justify-center text-center min-h-[220px]">
               <span className="text-4xl sm:text-5xl font-light tracking-tight">-10%</span>
               <p className="text-xs sm:text-sm text-white/85 mt-2 max-w-xs">
-                Wholesale volume &amp; first-order partner pricing across featured skincare lines.
+                Wholesale volume &amp; first-order partner pricing across all authorized brand lines.
               </p>
               <Link
                 href="/#contact"
@@ -127,8 +127,8 @@ export default function ProductsPage() {
             <div className="lg:col-span-7 rounded-3xl overflow-hidden bg-[#F3F2F0] min-h-[220px] max-h-[300px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={config.heroImage || "/images/hero-beauty.jpg"}
-                alt="Featured Skincare Collection"
+                src={config.heroImage || "/images/hero-wholesale.jpg"}
+                alt="Wholesale Brand Catalog"
                 className="w-full h-full object-cover object-center"
               />
             </div>
@@ -188,7 +188,7 @@ export default function ProductsPage() {
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="px-2.5 py-1 rounded-full bg-[#9B0F23] text-white text-[10px] font-semibold tracking-wide uppercase">
-                          {item.category || "Skincare"}
+                          {item.category || "Wholesale"}
                         </span>
                         {item.featured && (
                           <span className="text-[10px] font-semibold text-[#9B0F23]">
@@ -201,7 +201,7 @@ export default function ProductsPage() {
                         <div className="relative aspect-[4/4.2] w-full rounded-2xl overflow-hidden bg-white">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={item.image || "/images/spotlight-serum.jpg"}
+                            src={item.image || "/images/prod-tumbler.jpg"}
                             alt={item.name}
                             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                           />

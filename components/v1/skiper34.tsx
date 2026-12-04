@@ -201,7 +201,7 @@ export default function StickyCardsShowcase() {
     {
       title: "Wholesale Trade & Distribution",
       description:
-        "Engaging in wholesale trade and distribution of clinical skincare, beauty, and consumer goods with authorized brand and supplier partners.",
+        "Engaging in wholesale trade and distribution of consumer goods across all major categories with authorized brand and supplier partners.",
       badge: "Amazon FBA Wholesale",
     },
     {

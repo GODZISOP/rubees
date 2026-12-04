@@ -9,6 +9,7 @@ import Reveal from "@/components/Reveal";
 import CinematicMotion from "@/components/CinematicMotion";
 import StickyCardsShowcase from "@/components/v1/skiper34";
 import FolderPocketSection from "@/components/FolderPocketSection";
+import { MultiDirectionSlideText } from "@/components/eldoraui/multi-direction-slide-text";
 import ProductShowcaseSection, { CatalogProduct } from "@/components/ProductShowcaseSection";
 import FaqSection from "@/components/FaqSection";
 import ContactSection from "@/components/ContactSection";
@@ -229,36 +230,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 2: CENTERED PRODUCT SPOTLIGHT BENTO */}
+      {/* SECTION 2: CENTERED PRODUCT SPOTLIGHT BENTO (MultiDirectionSlideText) */}
       <Reveal className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 py-4">
         <div data-gsap-spotlight className="rounded-3xl bg-[#F3F2F0] border border-[#141414]/6 px-6 sm:px-12 py-12 sm:py-16 text-center flex flex-col items-center">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full max-w-5xl">
-            <div data-gsap-spotlight-left className="lg:col-span-4 lg:text-right">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#141414] tracking-tight leading-tight">
-                {spotlightHeading.split(" ").slice(0, 4).join(" ")}
-              </h2>
-            </div>
-
-            <div data-gsap-spotlight-bottle className="lg:col-span-4 flex justify-center">
-              <Link
-                href={heroProductHref}
-                className="relative w-44 sm:w-52 aspect-[3/4] rounded-3xl overflow-hidden bg-white shadow-md hover:scale-[1.03] transition-transform duration-300"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={config.bannerImage || "/images/spotlight-serum.jpg"}
-                  alt={config.about?.bannerTitle || "Ruby Glow Active Serum"}
-                  className="w-full h-full object-cover object-center"
-                />
-              </Link>
-            </div>
-
-            <div data-gsap-spotlight-right className="lg:col-span-4 lg:text-left">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-[#141414] tracking-tight leading-tight">
-                {spotlightHeading.split(" ").slice(4).join(" ") || "Doesn't End in the Office"}
-              </h2>
-            </div>
-          </div>
+          <MultiDirectionSlideText
+            textLeft={spotlightHeading.split(" ").slice(0, 4).join(" ")}
+            textRight={
+              spotlightHeading.split(" ").slice(4).join(" ") || "Doesn't End in the Office"
+            }
+            centerSlot={
+              <div data-gsap-spotlight-bottle className="flex justify-center">
+                <Link
+                  href={heroProductHref}
+                  className="relative w-44 sm:w-52 aspect-[3/4] rounded-3xl overflow-hidden bg-white shadow-md hover:scale-[1.03] transition-transform duration-300"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={config.bannerImage || "/images/spotlight-serum.jpg"}
+                    alt={config.about?.bannerTitle || "Ruby Glow Active Serum"}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </Link>
+              </div>
+            }
+          />
 
           <p className="mt-6 text-xs sm:text-sm text-[#5C5958] max-w-xl leading-relaxed">
             {config.about?.sourcingNote ||

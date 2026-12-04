@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useSiteConfig } from "@/context/SiteConfigContext";
 
 export default function FolderPocketSection() {
@@ -100,8 +100,7 @@ export default function FolderPocketSection() {
                 className="relative z-10 mx-3 rounded-2xl bg-white border border-[#141414]/10 shadow-xl p-4 sm:p-5 pointer-events-none"
               >
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F3E8EA] text-[#9B0F23] text-[10px] font-bold">
-                    <Sparkles className="w-3 h-3" />
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F3E8EA] text-[#9B0F23] text-[10px] font-bold">
                     <span>{card.metric}</span>
                   </span>
                   <span className="text-[10px] font-semibold text-[#5C5958]">
